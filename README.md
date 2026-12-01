@@ -117,7 +117,7 @@ home-work-64-express-auth-passport/
 ### 1. Клонування репозиторію
 
 ```bash
-git clone <посилання-на-репозиторій>
+git clone https://github.com/llens202/home-work-64-express-auth-passport
 ```
 
 Перейди до папки проєкту:
