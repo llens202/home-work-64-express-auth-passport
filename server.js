@@ -8,6 +8,7 @@ import { getRoot } from './controllers/rootController.js';
 import usersRoutes from './routes/usersRoutes.js';
 import articlesRoutes from './routes/articlesRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import { isAuthenticated } from './middlewares/isAuthenticated.js';
 import { logRequests } from './middlewares/logRequests.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 import themeRoutes from './routes/themeRoutes.js';
@@ -37,13 +38,7 @@ app.use(logRequests);
 
  app.get("/", getRoot);
 
- app.get('/protected', (req, res) => {
-    if (!req.isAuthenticated()) {
-        return res.status(401).json({
-            message: 'Unauthorized'
-        });
-    }
-
+ app.get('/protected', isAuthenticated, (req, res) => {
     res.status(200).json({
         message: 'You have access to the protected route',
         user: {
